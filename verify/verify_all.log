@@ -1,0 +1,53 @@
+== original generator and pair-by-pair check (standard library)
+construct.py reproduces graphs/srg244_108_42_52.g6 byte for byte
+srg244_108_42_52.g6   269e7b1d00ead8427d585fc97253c8cff50edb49a53201e9fcd195b5da563f8a
+PASS   1 graph(s) with parameters (244,108,42,52)
+Per graph   244 degrees   13176 edges   16470 nonedges
+Distinct K4 incidence multisets   1
+family.g6   ab9d436b7832ec62b5e851664783a420e035f11f2289f10df687977079397f43
+PASS   24 graph(s) with parameters (244,108,42,52)
+Per graph   244 degrees   13176 edges   16470 nonedges
+Distinct K4 incidence multisets   24
+== independent rebuild from the note (Theorem 1.1, Proposition 3.3)
+intermediate srg(243,112,46,56): True | marks per layer [36, 36, 36]
+final srg(244,108,42,52): True | infinity adjacent to 108 all marked: True
+file == rebuild: True
+== Lemma 3.1 (16 maps); Lemma 3.4 and negation (all 4096 choices)
+Lemma 3.1 holds for all 16 choices of M: True
+all R srg(243,112,46,56): True | R(9F-4) = -14(9F-4): True | negation is an automorphism: True
+== README further properties
+class 1: clique number 7, maximum cliques 14, 2-rank(A) 60, 3-rank(A-I) 52, 4-cliques 613710
+class 2: clique number 7, maximum cliques 20, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 613500
+class 3: clique number 8, maximum cliques 72, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 613080
+class 4: clique number 8, maximum cliques 72, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 612342
+class 5: clique number 8, maximum cliques 72, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 613986
+class 6: clique number 7, maximum cliques 24, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 613482
+class 7: clique number 8, maximum cliques 72, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 613296
+class 8: clique number 8, maximum cliques 72, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 613206
+class 9: clique number 8, maximum cliques 144, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 613890
+class 10: clique number 8, maximum cliques 144, 2-rank(A) 60, 3-rank(A-I) 52, 4-cliques 613056
+class 11: clique number 8, maximum cliques 144, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 612252
+class 12: clique number 8, maximum cliques 72, 2-rank(A) 60, 3-rank(A-I) 53, 4-cliques 612132
+class 13: clique number 8, maximum cliques 144, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 611514
+class 14: clique number 8, maximum cliques 144, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 612468
+class 15: clique number 8, maximum cliques 72, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 613134
+class 16: clique number 8, maximum cliques 144, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 613818
+class 17: clique number 8, maximum cliques 72, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 614160
+class 18: clique number 8, maximum cliques 144, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 614844
+class 19: clique number 8, maximum cliques 144, 2-rank(A) 60, 3-rank(A-I) 52, 4-cliques 613398
+class 20: clique number 7, maximum cliques 20, 2-rank(A) 60, 3-rank(A-I) 52, 4-cliques 613656
+class 21: clique number 8, maximum cliques 216, 2-rank(A) 60, 3-rank(A-I) 53, 4-cliques 615708
+class 22: clique number 8, maximum cliques 216, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 614262
+class 23: clique number 8, maximum cliques 216, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 612768
+class 24: clique number 8, maximum cliques 216, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 611226
+summary (clique number, #max cliques, 2-rank, 3-rank): count {(7, 14, 60, 52): 1, (7, 20, 60, 55): 1, (8, 72, 60, 55): 7, (7, 24, 60, 55): 1, (8, 144, 60, 55): 6, (8, 144, 60, 52): 2, (8, 72, 60, 53): 1, (7, 20, 60, 52): 1, (8, 216, 60, 53): 1, (8, 216, 60, 55): 3}
+|Aut(R)| = 12
+clique number of R = 9 | maximum cliques: 243
+double cover connected: True | |Aut(two-graph)| = 12
+two-graph point orbit sizes (size: count): {1: 1, 3: 1, 12: 20} | orbit of infinity: 1
+== Proposition 1.2: classification of all 4096 choices
+all srg(244,108,42,52): True
+classes: 24 | (|Aut|, choices per class): [((2, 192), 20), ((6, 64), 4)]
+aut constant within classes: True
+family.g6 lines 24 | distinct 24 | all are classes of the family: True | cover all classes: True
+ALL DONE

@@ -1,0 +1,150 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,amsmath,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={A strongly regular graph with parameters (244,108,42,52)},pdfauthor={Dylan Plummer}}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\definecolor{pA}{HTML}{0072B2}\definecolor{pB}{HTML}{E69F00}
+\setlength{\emergencystretch}{1.5em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}_3}
+\newcommand{\one}{\mathbf{1}}
+\DeclareMathOperator{\srg}{srg}
+\DeclareMathOperator{\Aut}{Aut}
+
+\title[A strongly regular graph with parameters $(244,108,42,52)$]{A strongly regular graph with parameters \texorpdfstring{$(244,108,42,52)$}{(244,108,42,52)}}
+\author{Dylan Plummer}
+\date{13 December 2026}
+
+\subjclass[2020]{05E30}
+\keywords{strongly regular graph, regular two-graph, Seidel switching}
+
+\begin{document}
+
+\begin{abstract}
+We construct a strongly regular graph with parameters $(244,108,42,52)$, a parameter set listed as open in Brouwer's table. Ten signed linear forms on $\F^4$ define a strongly regular graph with parameters $(243,112,46,56)$ on three layers of $81$ vertices; adding an isolated vertex and switching with respect to $108$ vertices gives the new graph. Varying the construction gives $4096$ such graphs in exactly $24$ isomorphism classes.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Brouwer's table~\cite{BrTab} lists $(244,108,42,52)$ as open, with the comment ``2-graph?''. Since $n=2(2k-\lambda-\mu)$, a graph with these parameters is the same as a regular graph of degree $108$ in the switching class of a regular two-graph on $244$ points whose Seidel matrices $J-I-2A$ have eigenvalues $27$ and $-9$~\cite{Sei76,Tay77,BvM}. Such two-graphs were known: their descendants are graphs $\srg(243,112,46,56)$, and their regular members of the other possible degree, $126$, are graphs $\srg(244,126,60,70)$, credited in~\cite{BrTab} to J.~Jasper; both rows are marked as realized. What was missing is a regular member of degree $108$.
+
+\begin{theorem}\label{thm:main}
+There is a strongly regular graph with parameters $(244,108,42,52)$.
+\end{theorem}
+
+Section~\ref{sec:construction} builds a graph $R$ with parameters $(243,112,46,56)$ on three layers of $81$ points; adjoining an isolated vertex and switching with respect to $108$ marked vertices gives the graph of Theorem~\ref{thm:main}. In the main example $\Aut(R)$ and the automorphism group of the two-graph both have order $12$, and the latter fixes $\infty$; we have not compared them with known examples.
+
+\begin{proposition}\label{prop:family}
+All $16^3=4096$ choices of $(T_i,K_i)$ in Section~\ref{sec:construction} give an $\srg(244,108,42,52)$. They fall into exactly $24$ isomorphism classes, $20$ with automorphism group of order $2$ and $4$ of order $6$.
+\end{proposition}
+
+The first claim follows from Section~\ref{sec:proof}, and the classification is a computation (Section~\ref{sec:family}).
+
+\section{The construction}\label{sec:construction}
+
+Write $x=(z,w)\in V=\F^2\oplus\F^2$ with $z,w$ column vectors. For a linear map $u\colon V\to\F^2$ (below $u=z,w,w-z,w+z$) let $\mathcal A(u)=\{u_1,u_2\}$ and $\mathcal D(u)=\{u_1+u_2,u_1-u_2\}$. Consider the ten linear forms
+\[
+X_+=\mathcal A(w)\cup\mathcal D(w-z),\qquad X_-=\mathcal A(z)\cup\mathcal D(w)\cup\mathcal A(w+z),\qquad X=X_+\cup X_- .
+\]
+Put $\epsilon_\ell=1$ on $X_+$ and $-1$ on $X_-$. With the Iverson bracket and $\psi(t)=3[t=0]-1$ put
+\[
+U(x)=\sum_{\ell\in X}\psi(\ell(x)),\qquad H(x)=\sum_{\ell\in X}\epsilon_\ell\,\psi(\ell(x)).
+\]
+For each layer $i\in\mathbb Z/3$ choose a linear map $M_i(z,w)=(T_iz,\,T_i(w+K_iz))$ with $T_i^{\top}T_i=-I$ and $K_i=\pm K$, where
+\[
+T=\begin{pmatrix}1&1\\-1&1\end{pmatrix},\qquad K=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+Then also $T_iT_i^{\top}=-I$, so the rows of $T_i$ are perpendicular vectors $(\pm1,\pm1)$. There are eight such $T_i$ (first column $(\pm1,\pm1)^{\top}$, second column either vector of norm $-1$ perpendicular to it), so each layer has $16$ choices of $(T_i,K_i)$. The main example takes $T_i=T$ and $K_i=K$ in every layer.
+
+Let $R$ be the symmetric matrix (a $0/1$ matrix by Lemma~\ref{lem:binary}) on three layers of $V$ with diagonal blocks $B_i$ and, for $x$ in layer $i$ and $y$ in layer $i+1$, blocks $C_i$ (and $C_i^{\top}$ back), where, with $d=x-y$,
+\[
+B_i(x,y)=4[d=0]+\frac{4-U(d)-U(M_id)}9,\qquad C_i(x,y)=\frac{4+H(M_ix-y)}9.
+\]
+Adjoin an isolated vertex $\infty$. In layer $i$, \emph{mark} $x=(z,w)$ if exactly one of $z_1$ and $(T_iz)_1$ is zero, and switch: complement every pair with exactly one marked end (Figure~\ref{fig:layers}).
+
+\begin{figure}[t]
+\centering
+\input{figures/fig_layers.tikz}
+\caption{The graph $R$ on three layers of $\F^4$; in each layer the column of a point is $z$ and its row is $w$. Each vertex has $40$ neighbors in its own layer and $36$ in each other layer; $C_i$ joins $x$ in layer $i$ to $y$ in layer $i+1$ when $H(M_ix-y)=5$. Shaded: the $36$ marked vertices per layer in the main example, which become the neighbors of $\infty$ after switching.}\label{fig:layers}
+\end{figure}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\begin{lemma}\label{lem:sep}
+The ten forms of $X$ are pairwise distinct up to sign, and $X$ and $M_i^*X=\{\ell\circ M_i:\ell\in X\}$ share no form up to sign.
+\end{lemma}
+
+\begin{proof}
+The first claim is direct. The only forms of $X$ in $z$ alone are $z_1,z_2$, and they pull back to the rows of $T_i$, which are of the form $(\pm1,\pm1)$. Every other form of $X$ is $a^{\top}(w+cz)$ with $a\ne0$ and $c\in\F$, and it pulls back to $b^{\top}(w+(K_i+cI)z)$ with $b=T_i^{\top}a$. For this to be a form $a'^{\top}(w+c'z)$ of $X$ we would need $b^{\top}(K_i+cI)=c'b^{\top}$, that is, an eigenvalue $c'-c$ of $K_i$ in $\F$. But the characteristic polynomial of $K_i$ is $t^2+1$, which has no root in $\F$.
+\end{proof}
+
+\begin{lemma}\label{lem:binary}
+$B_i$ is a symmetric $0/1$ matrix with zero diagonal and row sums $40$, and $C_i$ is a $0/1$ matrix with all row and column sums $36$.
+\end{lemma}
+
+\begin{proof}
+Write $q(u)=u^{\top}u$. The squares of the forms in $\mathcal A(u)$ and in $\mathcal D(u)$ sum to $q(u)$ and $-q(u)$ over $\F$, so
+\[
+\sum_{\ell\in X_+}\ell(x)^2=q(w)-q(w-z)=-q(z)-z^{\top}w=q(z)-q(w)+q(w+z)=\sum_{\ell\in X_-}\ell(x)^2 .
+\]
+Thus the signed sum of squares vanishes, and the unsigned sum is $q(z)+z^{\top}w$. The latter changes sign under $M_i$, since $T_i^{\top}T_i=-I$ and $K_i$ is skew-symmetric. As $\psi(t)=2-3[t\ne0]$ and $[t\ne0]\equiv t^2\pmod3$, using $\sum_\ell\epsilon_\ell=-2$ and $U(0)=20$ we get
+\[
+H(x)\equiv-4\pmod 9,\qquad W_i(x):=U(x)+U(M_ix)\equiv4\pmod 9 .
+\]
+For uniformly random $x$, each $\psi(\ell(x))$ has mean $0$ and second moment $2$, and forms in different directions give uncorrelated values. By Lemma~\ref{lem:sep}, $H$ and $W_i$ have mean $0$ and second moments $20$ and $40$. By the congruences, $(H+4)(H-5)\ge0$ and $(W_i-4)(W_i+5)\ge0$ everywhere, while $\mathbb E[(H+4)(H-5)]=0$ and $\mathbb E[(W_i-4)(W_i+5)]=20$. Hence $H\in\{-4,5\}$, and since $W_i(0)=40$ alone contributes $36\cdot45/81=20$, $W_i\in\{-5,4\}$ away from $0$. So both rules take values $0,1$, and $B_i(x,x)=0$. Since $H$ and $W_i$ have mean $0$, $C_i$ has row sums $4\cdot81/9=36$ and $B_i$ has row sums $(4\cdot80+40)/9=40$; the column sums of $C_i$ are $36$ because $M_i$ is invertible, and $B_i$ is symmetric because $\psi$ is even.
+\end{proof}
+
+\begin{proposition}\label{prop:R}
+$R$ is a strongly regular graph with parameters $(243,112,46,56)$ and eigenvalues $112$, $4$, $-14$ with multiplicities $1$, $182$, $60$.
+\end{proposition}
+
+\begin{proof}
+For a nonzero form $\ell$ let $\chi_\ell(x)=\omega^{\ell(x)}$ with $\omega=e^{2\pi\mathrm i/3}$, so that $\psi\circ\ell=\chi_\ell+\chi_{-\ell}$. Since $B_i(x,y)$ depends only on $x-y$, characters are eigenvectors of $B_i$; by orthogonality of characters, $B_i$ acts on a nonconstant character by $4-9=-5$ if its direction lies in $X\cup M_i^*X$, and by $4$ otherwise. Moreover $C_i\chi_{\pm\ell}=9\epsilon_\ell\chi_{\pm(\ell\circ M_i)}$ for $\ell\in X$, and $C_i$ kills the other nonconstant characters of layer $i+1$; dually, $C_i^{\top}\chi_{\pm(\ell\circ M_i)}=9\epsilon_\ell\chi_{\pm\ell}$, and $C_i^{\top}$ kills the other nonconstant characters of layer $i$. So $R$ pairs each character of layer $i+1$ in a direction of $X$ with its pullback in layer $i$. By Lemma~\ref{lem:sep} the $60$ pairs use $120$ distinct characters: in layer $j$, the $20$ in directions of $X$ and the $20$ in directions of $M_j^*X$. On a pair $R$ acts by $\left(\begin{smallmatrix}-5&9\epsilon_\ell\\9\epsilon_\ell&-5\end{smallmatrix}\right)$, with eigenvalues $4$ and $-14$; the other $120$ nonconstant characters have eigenvalue $4$. On the three layer constants $R$ acts by $4I+36J$, with eigenvalues $112,4,4$. So $4$ has multiplicity $60+120+2=182$, and $(R-4I)(R+14I)=56J$.
+\end{proof}
+
+\begin{lemma}\label{lem:switch}
+Let $F$ be the indicator of the marked set. Then $R(9F-4\one)=-14(9F-4\one)$, so $RF=56\one-14F$. Each layer has $36$ marked vertices.
+\end{lemma}
+
+\begin{proof}
+In layer $i$ the four forms $z_1,z_2,(T_iz)_1,(T_iz)_2$ are the four directions of the $z$-plane (the rows of $T_i$ are $(\pm1,\pm1)$), all vanish at $z=0$, and exactly one vanishes elsewhere. With $g(z)=\psi(z_1)-2\psi(z_2)$ this gives $9F-4=g(z)+g(T_iz)$ on layer $i$, and the marked set is the symmetric difference of two lines of the $z$-plane times $\F^2$, of size $36$. The term $g(z)$ lives on the directions $z_1,z_2\in X_-$, and $g(T_iz)$ on their pullbacks $z_j\circ M_i=(T_iz)_j$. So in each pair of Proposition~\ref{prop:R} that meets $9F-4$, the two coefficients are equal and $\epsilon_\ell=-1$, which is the $(-14)$-eigenvector of the $2\times2$ matrix.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:switch}, a marked vertex of $R$ has $42$ marked and $70$ unmarked neighbors, and an unmarked vertex has $56$ marked neighbors. After switching, a marked vertex has $42+(135-70)+1=108$ neighbors, an unmarked finite vertex has $(112-56)+(108-56)=108$, and $\infty$ is adjacent to exactly the $108$ marked vertices. Before switching, the Seidel matrix is $S=\left(\begin{smallmatrix}J-I-2R&\one\\\one^{\top}&0\end{smallmatrix}\right)$. On the zero-sum vectors of the finite part its eigenvalues are $-9$ and $27$, and on the span of the finite all-ones vector and the coordinate vector of $\infty$ it acts by $\left(\begin{smallmatrix}18&1\\243&0\end{smallmatrix}\right)$, with the same eigenvalues. Switching conjugates $S$ by a diagonal sign matrix~\cite{Sei76}, so the final adjacency matrix $A$ has Seidel matrix $J-I-2A$ with eigenvalues $27$ and $-9$. As $A$ is regular of degree $108$, its other eigenvalues are $4$ and $-14$~\cite{BvM}, and $(A-4I)(A+14I)$ acts on $\one$ by $104\cdot122=52\cdot244$. Hence $A^2+10A=56I+52J$, which is the strongly regular identity for $(244,108,42,52)$.
+\end{proof}
+
+\section{The family}\label{sec:family}
+
+Simultaneous negation $x\mapsto-x$ in every layer is always an automorphism, and when all three layers use the same choice, so is the rotation of the layers. The classification in Proposition~\ref{prop:family} was computed with bliss~\cite{JK07} through igraph~\cite{CN06} for all $4096$ graphs. The four classes with automorphism group of order $6$ are exactly those containing a choice with the same $(T_i,K_i)$ in all layers. In the main example $\Aut$ has order $6$ and is generated by negation and the layer rotation.
+
+\section*{Data and verification}
+The repository \url{https://github.com/dylan-plummer/srg244}, archived at \url{https://doi.org/10.5281/zenodo.25176318}, contains the main example and one representative of each of the $24$ classes in graph6 format, the original generator, and independent scripts that rebuild the main example from this note and check Lemmas~\ref{lem:sep} and~\ref{lem:switch} and Propositions~\ref{prop:R} and~\ref{prop:family}; further computed properties are listed in the README.
+
+\section*{Use of AI}
+The construction, including the forms, the maps $M_i$, the switching set and the family of Proposition~\ref{prop:family}, was found by GPT~6.3 Astra (OpenAI). The independent audit, the computations of further properties, the figure and a first draft of this text were produced with Claude Opus~5.5 (Anthropic). The author has verified every proof and every computational claim.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BrTab} A.~E.~Brouwer, Parameters of strongly regular graphs, \url{https://aeb.win.tue.nl/graphs/srg/srgtab201-250.html}, accessed 13 December 2026.
+\bibitem{BvM} A.~E.~Brouwer and H.~Van~Maldeghem, \emph{Strongly Regular Graphs}, Encyclopedia of Mathematics and its Applications 182, Cambridge University Press, 2022.
+\bibitem{CN06} G.~Cs\'ardi and T.~Nepusz, The igraph software package for complex network research, \emph{InterJournal Complex Systems} 1695 (2006).
+\bibitem{JK07} T.~Junttila and P.~Kaski, Engineering an efficient canonical labeling tool for large and sparse graphs, in \emph{Proc.\ ALENEX 2007}, SIAM, 2007, 135--149.
+\bibitem{Sei76} J.~J.~Seidel, A survey of two-graphs, in \emph{Colloquio Internazionale sulle Teorie Combinatorie (Roma, 1973)}, Tomo I, Atti dei Convegni Lincei 17, Accad. Naz. Lincei, Rome, 1976, 481--511.
+\bibitem{Tay77} D.~E.~Taylor, Regular $2$-graphs, \emph{Proc. London Math. Soc. (3)} 35 (1977) 257--274.
+\end{thebibliography}
+\end{document}

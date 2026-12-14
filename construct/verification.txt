@@ -1,0 +1,8 @@
+srg244_108_42_52.g6   269e7b1d00ead8427d585fc97253c8cff50edb49a53201e9fcd195b5da563f8a
+PASS   1 graph(s) with parameters (244,108,42,52)
+Per graph   244 degrees   13176 edges   16470 nonedges
+Distinct K4 incidence multisets   1
+family.g6   ab9d436b7832ec62b5e851664783a420e035f11f2289f10df687977079397f43
+PASS   24 graph(s) with parameters (244,108,42,52)
+Per graph   244 degrees   13176 edges   16470 nonedges
+Distinct K4 incidence multisets   24

@@ -1,0 +1,22 @@
+% Figure 1: the three layers, each a 9x9 array (column = z, index 3a+b; row = w, index 3c+d), with the blocks C_i
+% from layer i to layer i+1. Shaded: the marked z-values (0,1),(0,2),(1,2),(2,1) of the main example, columns 1,2,5,7.
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=stealth]
+\def\s{0.16}
+\foreach \k/\ang in {0/90,1/210,2/330}{
+  \begin{scope}[shift={(\ang:2.35)}]
+    \foreach \c in {1,2,5,7}
+      \fill[pB!40,rounded corners=1pt] ({(\c-4)*\s-0.065},{-4*\s-0.065}) rectangle ({(\c-4)*\s+0.065},{4*\s+0.065});
+    \foreach \c in {0,...,8} \foreach \r in {0,...,8}
+      \fill[black!65] ({(\c-4)*\s},{(\r-4)*\s}) circle (0.75pt);
+    \draw[black!45,rounded corners=3pt] (-0.82,-0.82) rectangle (0.82,0.82);
+    \coordinate (L\k) at (0,0);
+  \end{scope}}
+\node[above=0.85cm] at (L0) {layer $0$};
+\node[below=0.85cm] at (L1) {layer $1$};
+\node[below=0.85cm] at (L2) {layer $2$};
+\foreach \a/\b/\lab/\pos in {0/1/C_0/left,1/2/C_1/below,2/0/C_2/right}
+  \draw[->,pA,line width=1pt,shorten <=0.98cm,shorten >=0.98cm] (L\a) -- node[\pos=2pt] {$\lab$} (L\b);
+\node[circle,draw,fill=white,inner sep=1.5pt] (inf) at (0,0) {$\infty$};
+\foreach \k in {0,1,2}
+  \draw[pB!80!black,dashed,shorten >=0.98cm] (inf) -- (L\k);
+\end{tikzpicture}

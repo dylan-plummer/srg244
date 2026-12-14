@@ -1,0 +1,4 @@
+|Aut(R)| = 12
+clique number of R = 9 | maximum cliques: 243
+double cover connected: True | |Aut(two-graph)| = 12
+two-graph point orbit sizes (size: count): {1: 1, 3: 1, 12: 20} | orbit of infinity: 1

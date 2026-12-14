@@ -1,0 +1,9 @@
+*.npy
+__pycache__/
+*.pyc
+verify/fam_line.g6
+verify/tmp_line.g6
+note/*.aux
+note/*.log
+note/*.out
+note/build.log

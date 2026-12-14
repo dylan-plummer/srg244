@@ -1,0 +1,25 @@
+class 1: clique number 7, maximum cliques 14, 2-rank(A) 60, 3-rank(A-I) 52, 4-cliques 613710
+class 2: clique number 7, maximum cliques 20, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 613500
+class 3: clique number 8, maximum cliques 72, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 613080
+class 4: clique number 8, maximum cliques 72, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 612342
+class 5: clique number 8, maximum cliques 72, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 613986
+class 6: clique number 7, maximum cliques 24, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 613482
+class 7: clique number 8, maximum cliques 72, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 613296
+class 8: clique number 8, maximum cliques 72, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 613206
+class 9: clique number 8, maximum cliques 144, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 613890
+class 10: clique number 8, maximum cliques 144, 2-rank(A) 60, 3-rank(A-I) 52, 4-cliques 613056
+class 11: clique number 8, maximum cliques 144, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 612252
+class 12: clique number 8, maximum cliques 72, 2-rank(A) 60, 3-rank(A-I) 53, 4-cliques 612132
+class 13: clique number 8, maximum cliques 144, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 611514
+class 14: clique number 8, maximum cliques 144, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 612468
+class 15: clique number 8, maximum cliques 72, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 613134
+class 16: clique number 8, maximum cliques 144, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 613818
+class 17: clique number 8, maximum cliques 72, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 614160
+class 18: clique number 8, maximum cliques 144, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 614844
+class 19: clique number 8, maximum cliques 144, 2-rank(A) 60, 3-rank(A-I) 52, 4-cliques 613398
+class 20: clique number 7, maximum cliques 20, 2-rank(A) 60, 3-rank(A-I) 52, 4-cliques 613656
+class 21: clique number 8, maximum cliques 216, 2-rank(A) 60, 3-rank(A-I) 53, 4-cliques 615708
+class 22: clique number 8, maximum cliques 216, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 614262
+class 23: clique number 8, maximum cliques 216, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 612768
+class 24: clique number 8, maximum cliques 216, 2-rank(A) 60, 3-rank(A-I) 55, 4-cliques 611226
+summary (clique number, #max cliques, 2-rank, 3-rank): count {(7, 14, 60, 52): 1, (7, 20, 60, 55): 1, (8, 72, 60, 55): 7, (7, 24, 60, 55): 1, (8, 144, 60, 55): 6, (8, 144, 60, 52): 2, (8, 72, 60, 53): 1, (7, 20, 60, 52): 1, (8, 216, 60, 53): 1, (8, 216, 60, 55): 3}
